@@ -8,7 +8,7 @@ const hz = n => 440 * 2 ** ((n - 69) / 12);
 function note(f, t, d, v, type, out) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .02); return o; }
 // 配樂：tools/music/make.py 作曲合成的三個檔。theme 循環、peak 是疊上去的尖峰節奏、win 是破關版
 const PAD = .5, BT = 60 / 108, LEN = { theme: 160 * BT, peak: 16 * BT }, buf = {}, gain = {}; let t0 = 0, now = '', winSrc = null;
-const load = n => fetch(`./audio/${n}.mp3?v=1`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(a => new Promise((y, e) => ctx.decodeAudioData(a, y, e))).then(b => { buf[n] = b; });
+const load = n => fetch(`./audio/${n}.mp3?v=2`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(a => new Promise((y, e) => ctx.decodeAudioData(a, y, e))).then(b => { buf[n] = b; });
 const to = (n, v, s) => { const g = gain[n].gain, t = ctx.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(v, t + s); };
 function loop(n, at, off) { const b = ctx.createBufferSource(); b.buffer = buf[n]; b.loop = true; b.loopStart = PAD; b.loopEnd = PAD + LEN[n]; b.connect(gain[n]); b.start(at, PAD + off); }
 async function startMusic() { for (const n of ['theme', 'peak', 'win']) { gain[n] = ctx.createGain(); gain[n].gain.value = 0; gain[n].connect(bus); }

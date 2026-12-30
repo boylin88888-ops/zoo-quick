@@ -1,5 +1,5 @@
 // 每個小挑戰的文字。展區名稱與動物名稱依動物園官網；秒數、度數是遊戲設定值。出處見 docs/design.md
-import { t as T } from './i18n.js?v=1';
+import { t as T } from './i18n.js?v=2';
 const PENG = T('企鵝館', 'Penguin House'), PANDA = T('大貓熊館', 'Giant Panda House'), KOALA = T('無尾熊館', 'Koala House'), AFR = T('非洲動物區', 'African Animal Area'), TW = T('臺灣動物區', 'Formosan Animal Area');
 export const INFO = {
   lights: { time: 5, place: KOALA, cmd: T('關燈！', 'Lights off!'), how: T('點亮著的燈', 'Tap every lit lamp'), tip: T('沒人用的燈隨手關。無尾熊每天睡覺加休息約 17～20 小時，也不需要大燈。', 'Switch off lights nobody needs. Koalas sleep and rest 17–20 hours a day.') },

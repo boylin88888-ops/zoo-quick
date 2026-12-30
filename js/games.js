@@ -1,6 +1,6 @@
 // 十二個小挑戰。每個都是 w => ({ down, move, up, update, bot })；座標是 z=0 平面，寬約 7.2、地板 y=-4.4
 // w：{ g 場景群組, lv 難度 0-2, animal(), win(), lose(), sfx(), puff(), wall() }；bot(t) 給自動試玩用，回傳 { x, y, d }
-import * as THREE from 'three'; import { Kit, canvasTex } from './kit.js?v=1';
+import * as THREE from 'three'; import { Kit, canvasTex } from './kit.js?v=2';
 const R = Math.random, clamp = THREE.MathUtils.clamp, near = (p, x, y, r) => Math.hypot(p.x - x, p.y - y) < r, FL = -4.4;
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const lit = c => new THREE.MeshBasicMaterial({ color: c, toneMapped: false });

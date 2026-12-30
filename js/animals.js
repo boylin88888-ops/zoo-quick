@@ -1,5 +1,5 @@
 // 動物：每隻都是 { root, head, body }，面向 +z（鏡頭）
-import * as THREE from 'three'; import { Kit } from './kit.js?v=1';
+import * as THREE from 'three'; import { Kit } from './kit.js?v=2';
 function make(body, head, hx, hy, hz, scale = 1) { const root = new THREE.Group(), b = body.mesh(), h = head.mesh(); h.position.set(hx, hy, hz); root.add(b, h); root.scale.setScalar(scale); return { root, body: b, head: h, hy }; }
 const blush = (k, x, y, z, c = '#f08a7c') => k.ball(c, x, y, z, .1, .055, .03).ball(c, -x, y, z, .1, .055, .03);
 export const BUILD = {
