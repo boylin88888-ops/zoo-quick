@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>木柵省電快手</title>
+<meta name="description" content="中英雙語的直式 3D 手機小遊戲：動物園裡每幾秒一個省電小挑戰，親手關燈、拔插頭、關冰箱、擦太陽能板。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#ffb93b">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/style.css?v=1"><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script></head>
+<body><canvas id="c" aria-label="遊戲畫面" data-en-label="Game view"></canvas>
+<div id="hud" hidden><div id="top"><div id="lives" role="img"></div><div id="where"></div><div id="score"><b id="sn">0</b><span data-en="kWh">度</span></div><button id="bp" aria-label="暫停" data-en-label="Pause"><i></i><i></i></button></div>
+  <div id="cmd" aria-live="assertive"><b></b><span></span></div><div id="res" hidden></div><div id="time"><i></i></div></div>
+<div id="wipe" hidden><div><small></small><b></b><span></span></div></div>
+<section id="title"><div id="logo"><small data-en="Taipei Zoo">臺北市立動物園</small><h1 data-en="Power Savers">省電快手</h1></div>
+  <div class="foot"><button id="go" class="big" data-en="Start">開始省電</button><div class="row"><button id="bk" data-en="Skills">省電招式</button><button class="lang" data-en="中文" lang="en">English</button></div><p id="best" hidden></p><p class="note" data-en="A fan-made game, not an official zoo product. kWh numbers are made up for the game.">自製同人作品，非動物園官方遊戲。省下的度數是遊戲設定。</p></div></section>
+<section id="menu" class="dim" hidden><div class="card"><h2 data-en="Take a break">休息一下</h2><button id="cont" class="big" data-en="Keep going">繼續</button><button id="snd"></button><button id="quit" data-en="Back to title">回到封面</button></div></section>
+<section id="end" class="dim" hidden><div class="card"><h2 id="eh"></h2><div class="st"><div><b id="e1"></b><span data-en="kWh saved">省下（度）</span></div><div><b id="e2"></b><span data-en="cleared">完成關數</span></div><div><b id="e3"></b><span data-en="best kWh">最高（度）</span></div></div><p id="ep"></p><button id="again" class="big"></button><button id="eq" data-en="Back to title">回到封面</button></div></section>
+<section id="book" class="dim" hidden><div class="card"><h2 data-en="Power-saving skills">省電招式</h2><p data-en="Tap one to practise.">點一個可以單獨練習。</p><div id="bl"></div><button id="bx" class="big" data-en="Close">關閉</button></div></section>
+<noscript>這個遊戲需要 JavaScript。</noscript><script type="module" src="js/main.js?v=1"></script></body></html>
